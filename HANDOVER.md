@@ -15,6 +15,9 @@ It has its own small engine and uses no library. `js/ground.js`, `js/shaders.js`
 - **A dig** is a ball of 0.9 m radius. `scoop()` adds it to the list, `Piece.dig()` changes the cells it reaches, and all touched pieces are swapped in one frame.
 - `ground.js` is one function so that the page can run it and also hand its text to the workers.
 
+- **Room for the ground** on the graphics chip is fixed: 1.5 million corners and 2.8 million triangles. A piece counts as ready only once its surface is really there; until then the coarser piece stays up. Pieces behind the player go oldest first, six a frame at most, once the store is 72% full or holds 1,000 pieces. In version 1 nothing went until 1,500 pieces, the store was full after some 200 m of walking, and new pieces near the player were shown with nothing in them: holes in the cliff, with strips of grass hanging in the sky. Then hundreds of pieces were cleared in one frame.
+- **The feet** stand on `FEET`, the same ground but with each scoop added only once its hole is on the screen.
+
 ## Saved digging
 `js/save.js`, in localStorage on the device:
 
@@ -29,9 +32,10 @@ Digs in the list only ever remove ground, so their order doesn't matter yet. It 
 `tools/release.py` lists every file with a fingerprint in `sw.js`. An installed copy fetches what changed, checks every fingerprint, and waits. `js/update.js` lets it take over before the first touch, or when the player leaves or comes back. In the speed test (`?test`) it does nothing.
 
 ## Checked, and not
-- Checked in a stand-in for a browser with software drawing: playing with keys and touch, digging, every hole the same after a restart, broken saves, the speed test, no WebGPU, and the update rules.
-- **Not checked:** a real browser, installing, Safari, a real phone. An earlier version of the same ground ran at 60 frames a second on an iPhone on Low and Medium. This one is a little heavier.
-- No graphics chip was available, so no speed is known for this version.
+- Checked in a stand-in for a browser with software drawing: playing with keys and touch, digging, every hole the same after a restart, broken saves, the speed test, no WebGPU, and the update rules. Since version 2 also: walks along the cliff to both ends of the map on every detail level, the same with half the room, late helpers during a dig, and frozen frames.
+- Version 1 ran on a real iPhone at 60 frames a second, 7.9 ms on the graphics chip on Low, a dig in 36 ms. It had the holes described above.
+- **Not checked:** version 2 on any real device.
+- Known and left alone: the list for far shadows (22 to 110 m) is full at 400,000 triangles, so a few far shadows can be missing.
 
 ## Next: shared digging
 Not started. Everyone would see the same ground and each other's holes, and it would start afresh each day at 10 AM in Denver, like a sandcastle.

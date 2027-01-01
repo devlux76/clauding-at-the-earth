@@ -47,7 +47,7 @@ The ground is stored as truncated octahedrons, half a metre across near you and 
 
 ## Tests
 
-`node --test test/update.test.mjs` needs only Node and Python. `node test/browser.mjs play` (also `phone`, `again`, `speed`, `nogpu`) plays the real page without a browser, and needs `npm i webgpu jsdom sharp` and a Vulkan driver.
+`node --test test/update.test.mjs` needs only Node and Python. `node test/browser.mjs play` (also `phone`, `again`, `walk`, `small`, `late`, `freeze`, `speed`, `nogpu`) plays the real page without a browser, and needs `npm i webgpu jsdom sharp` and a Vulkan driver.
 
 ## Credits
 

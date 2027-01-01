@@ -1,7 +1,7 @@
 // Written by tools/release.py from sw.template.js. Keeps the whole game on the device so it works with no signal.
 // Every file is listed with its fingerprint. A new version installs only when all files match, so a half-finished deploy can't mix versions,
 // and files that didn't change are taken from the copy already here instead of being fetched again.
-const PRE = 'clauding-at-the-earth-', CACHE = PRE + '1', FILES = {
+const PRE = 'clauding-at-the-earth-', CACHE = PRE + '2', FILES = {
  "icon-180.png": "127bbbdcdee326dd",
  "icon-192.png": "3ee75f2593605eee",
  "icon-512.png": "c00b6005cd894754",
@@ -9,11 +9,11 @@ const PRE = 'clauding-at-the-earth-', CACHE = PRE + '1', FILES = {
  "icon.svg": "7d5a58bef0bbbba5",
  "index.html": "e97517a84173ebee",
  "js/ground.js": "f146667df1443898",
- "js/main.js": "93bedc5ed713caf3",
+ "js/main.js": "55ad8ae1f8d90844",
  "js/save.js": "af1ddf6ebd3b71d1",
  "js/shaders.js": "285cc80a60a245fb",
  "js/update.js": "63822aef9dc0f938",
- "js/version.js": "d7de60d3725566dd",
+ "js/version.js": "eb9fea4a95723ecb",
  "manifest.webmanifest": "e470ad0558cfb686",
  "textures/basalt-c.jpg": "232f27a4ccbe0663",
  "textures/basalt-n.jpg": "95ee98c7d09cdaf1",
