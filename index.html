@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clauding at the Earth</title>
+<meta name="description" content="A piece of generated ground to walk on and dig into. Runs in your browser, works offline.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d140d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clauding"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{color-scheme:dark;--pane:rgba(24,17,12,.78);--ink:#f6ede0;--soft:#d3c2ab;--hot:#ff9a56;--t:max(12px,env(safe-area-inset-top));--r:max(12px,env(safe-area-inset-right));--b:max(14px,env(safe-area-inset-bottom));--l:max(12px,env(safe-area-inset-left))}
+*{box-sizing:border-box}html,body{height:100%;overscroll-behavior:none}
+body{margin:0;overflow:hidden;background:#a9bfd2;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+[hidden]{display:none!important}
+button{font:inherit;color:var(--ink);background:var(--pane);border:1px solid rgba(246,237,224,.28);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:hover{border-color:var(--hot)}button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true],.main{background:var(--hot);color:#22130a;border-color:transparent;font-weight:600}
+#open{position:fixed;top:var(--t);right:var(--r);z-index:2}
+#menu{position:fixed;z-index:3;top:var(--t);right:var(--r);width:min(330px,calc(100% - 24px));max-height:calc(100% - var(--t) - var(--b));overflow:auto;touch-action:pan-y;background:#1d140d;border-radius:16px;padding:16px 18px;box-shadow:0 12px 60px rgba(0,0,0,.5)}
+#menu h1{padding-right:72px}#menu p{font-size:15px;margin:0 0 12px}#menu .row{margin:0 0 12px}#menu .row button{flex:1}#menu>p:nth-last-of-type(2){color:var(--ink);font-style:italic}#menu>button{width:100%;margin-bottom:10px}
+#shut{position:absolute;top:12px;right:12px;width:auto!important;margin:0!important}#version{margin:0!important;font-size:14px!important}
+#panel{position:fixed;top:var(--t);left:var(--l);margin:0;background:var(--pane);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto auto;gap:1px 14px;font-size:14px;pointer-events:none}
+#panel dt{color:var(--soft);margin:0}#panel dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#panel dt:first-of-type,#panel dd:first-of-type{font-size:22px;font-weight:600;color:var(--ink);line-height:1.2}
+#help{position:fixed;left:50%;bottom:var(--b);transform:translateX(-50%);background:var(--pane);border-radius:10px;padding:8px 14px;font-size:15px;text-align:center;max-width:94%;pointer-events:none}
+#aim{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 3px #000;pointer-events:none}
+#hands{display:none;position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(34px,calc(env(safe-area-inset-bottom) + 12px));gap:12px}#hands button{width:76px;height:76px;border-radius:50%;padding:0}
+#wait,#testing{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pane);border-radius:12px;padding:14px 20px;max-width:90%;text-align:center}
+#front{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1d140d;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s,visibility .8s,background .8s}
+#front h1{font-size:30px;margin:16px 0 12px}#front h1,#front p{text-wrap:balance}#front p{font-size:18px;margin:0;max-width:20em}#front img{width:96px;height:96px;border-radius:22px}
+body.loading #front{opacity:1;visibility:visible}body.seen #front{background:rgba(29,20,13,.5)}body.seen #front p{color:var(--ink)}
+body.loading #wait{z-index:6;top:auto;bottom:calc(var(--b) + 30px);transform:translateX(-50%);background:none}
+body.loading #open,body.loading #help,body.loading #hands,body.loading #aim,body.loading #panel{display:none}
+#testing{display:none;top:auto;bottom:calc(var(--b) + 10px);transform:translateX(-50%);width:min(420px,92%)}#testing i{display:block;height:6px;border-radius:3px;background:var(--hot);width:0;margin-top:8px}#testing div{background:rgba(255,255,255,.16);border-radius:3px}
+#stop,#done{position:fixed;z-index:4;inset:0;margin:auto;width:min(680px,94%);height:fit-content;max-height:94%;overflow:auto;background:#1d140d;border-radius:16px;padding:22px 24px;box-shadow:0 12px 60px rgba(0,0,0,.5)}
+h1{font-size:22px;line-height:1.2;margin:0 0 8px}p{margin:0 0 14px;color:var(--soft)}
+textarea{width:100%;height:290px;max-height:45vh;font:14px/1.5 ui-monospace,Menlo,monospace;background:#0f0a06;color:var(--ink);border:1px solid rgba(246,237,224,.25);border-radius:10px;padding:12px;-webkit-user-select:text;user-select:text;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}#copied{color:var(--hot)}
+#err{position:fixed;left:12px;bottom:150px;max-width:70%;background:#7a1f10;border-radius:8px;padding:8px 12px;font-size:14px}
+.touch{display:none}
+body.grabbed #help,body.known #help,body.fixed #help,body.fixed #hands,body.fixed #open,body.testing #aim,body.bare #help,body.bare #open,body.bare #panel,body.bare #hands{display:none}body.testing #testing{display:block}
+@media(pointer:coarse){#hands{display:flex}.touch{display:inline}.mouse{display:none}#help{bottom:calc(max(34px,env(safe-area-inset-bottom) + 12px) + 92px);font-size:14px;width:max-content}}
+</style>
+</head>
+<body class="loading">
+<canvas id="view" tabindex="0" aria-label="The ground, seen from where you stand"></canvas>
+<dl id="panel" hidden><dt>Frames a second</dt><dd id="fps">0</dd><dt>Slowest lately</dt><dd id="slow">0 ms</dd><dt>Graphics chip</dt><dd id="gpu">not given</dd><dt>Last dig</dt><dd id="dug">none yet</dd><dt>Triangles</dt><dd id="tri">0</dd></dl>
+<button id="open" aria-expanded="false" aria-controls="menu">Menu</button>
+<section id="menu" aria-label="Menu" hidden><button id="shut">Close</button><h1>Clauding at the Earth</h1>
+<p><span class="mouse">Click the ground to look around, then click to dig. W A S D walks, Shift runs, Space jumps, Esc gives the mouse back. Without the mouse: drag to look, E to dig.</span><span class="touch">Drag on the left to walk, on the right to look. Aim with the dot and press Dig.</span></p>
+<div class="row" role="group" aria-label="Detail"><button data-detail="low">Low</button><button data-detail="medium">Medium</button><button data-detail="high">High</button></div>
+<p id="count"></p>
+<button id="install" hidden>Install the game</button>
+<p id="how" hidden>To install it, open the Share menu in Safari and choose Add to Home Screen. Digging you do here stays here, so install first.</p>
+<button id="fresh">Start with fresh ground</button>
+<button id="numbers" aria-pressed="false">Show speed numbers</button>
+<button id="run">Run the speed test</button>
+<p>Time will always take away the proof of what you accomplished, but never the memories.</p>
+<p id="version"></p></section>
+<div id="aim"></div>
+<div id="help"><span class="mouse">Click to look around, then click to dig. W A S D to walk, Shift to run, Space to jump, Esc to get the mouse back.</span><span class="touch">Drag on the left to walk, on the right to look.</span></div>
+<div id="hands"><button id="jump">Jump</button><button id="dig" class="main">Dig</button></div>
+<div id="front"><img src="icon.svg" alt=""><h1>Clauding at the Earth</h1><p>Time will always take away the proof of what you accomplished, but never the memories.</p></div>
+<div id="wait" role="status">Starting</div>
+<div id="testing">Testing by itself for about a minute. Leave this window in front.<div><i id="bar"></i></div></div>
+<div id="err" hidden></div>
+<section id="stop" hidden><h1 id="stopTitle"></h1><p id="stopText"></p><button class="main" onclick="location.reload()">Start again</button></section>
+<section id="done" hidden><h1>Here is the result</h1><p>It ran on fresh ground, so your own digging is untouched.</p><textarea id="result" readonly aria-label="Test result"></textarea><div class="row"><button id="copy" class="main">Copy the result</button><button id="again">Run it again</button><button id="close">Back to the game</button><span id="copied" role="status"></span></div></section>
+<script src="js/version.js"></script>
+<script src="js/save.js"></script>
+<script src="js/ground.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/main.js"></script>
+<script src="js/update.js"></script>
+</body>
+</html>

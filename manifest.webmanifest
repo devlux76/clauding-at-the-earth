@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Clauding at the Earth",
+  "short_name": "Clauding",
+  "description": "A piece of generated ground to walk on and dig into.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1d140d",
+  "theme_color": "#1d140d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
