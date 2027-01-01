@@ -48,3 +48,7 @@ The ground is stored as truncated octahedrons, half a metre across near you and 
 ## Tests
 
 `node --test test/update.test.mjs` needs only Node and Python. `node test/browser.mjs play` (also `phone`, `again`, `speed`, `nogpu`) plays the real page without a browser, and needs `npm i webgpu jsdom sharp` and a Vulkan driver.
+
+## Credits
+
+The rock and grass textures are cut from an AI-generated sheet and made seamless for this demo.
